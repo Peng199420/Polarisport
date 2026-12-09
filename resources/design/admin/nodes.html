@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xboard 管理后台 — 节点管理</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nav-active-pill': '#C2E7FF',
+        'on-nav-active': '#001D35',
+        'emerald-active': '#146C2E',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4EED0',
+        'on-success-container': '#072711',
+        'warning': '#7A4100',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCBE',
+        'on-warning-container': '#2C1600',
+        'light-primary': '#0B57D0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E3FD',
+        'light-on-primary-container': '#041E49',
+        'light-secondary': '#444746',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9EEF6',
+        'light-on-secondary-container': '#1F1F1F',
+        'light-tertiary': '#146C2E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C4EED0',
+        'light-on-tertiary-container': '#072711',
+        'light-error': '#B3261E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#F9DEDC',
+        'light-on-error-container': '#410E0B',
+        'light-background': '#F0F4F9',
+        'light-on-background': '#1F1F1F',
+        'light-surface': '#F0F4F9',
+        'light-surface-dim': '#E1E3E1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFD',
+        'light-surface-container': '#E9EEF6',
+        'light-surface-container-high': '#DDE3EA',
+        'light-surface-container-highest': '#D3DBE5',
+        'light-on-surface': '#1F1F1F',
+        'light-surface-variant': '#E1E3E1',
+        'light-on-surface-variant': '#444746',
+        'light-outline': '#747775',
+        'light-outline-variant': '#E1E3E1',
+        'light-inverse-surface': '#303030',
+        'light-inverse-on-surface': '#F2F2F2',
+        'light-inverse-primary': '#A8C7FA',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A8C7FA',
+        'dark-on-primary': '#062E6F',
+        'dark-primary-container': '#0842A0',
+        'dark-on-primary-container': '#D3E3FD',
+        'dark-secondary': '#C4C7C5',
+        'dark-on-secondary': '#303030',
+        'dark-secondary-container': '#444746',
+        'dark-on-secondary-container': '#E3E3E3',
+        'dark-tertiary': '#6DD58C',
+        'dark-on-tertiary': '#0A3818',
+        'dark-tertiary-container': '#0F5223',
+        'dark-on-tertiary-container': '#C4EED0',
+        'dark-error': '#F2B8B5',
+        'dark-on-error': '#601410',
+        'dark-error-container': '#8C1D18',
+        'dark-on-error-container': '#F9DEDC',
+        'dark-background': '#131314',
+        'dark-on-background': '#E3E3E3',
+        'dark-surface': '#131314',
+        'dark-surface-dim': '#131314',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1B1B1B',
+        'dark-surface-container': '#1E1F20',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#333537',
+        'dark-on-surface': '#E3E3E3',
+        'dark-surface-variant': '#444746',
+        'dark-on-surface-variant': '#C4C7C5',
+        'dark-outline': '#8E918F',
+        'dark-outline-variant': '#444746',
+        'dark-inverse-surface': '#E3E3E3',
+        'dark-inverse-on-surface': '#303030',
+        'dark-inverse-primary': '#0B57D0',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top 64px Admin Bar -->
+    <header class="h-[64px] px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md bg-light-surface shrink-0">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" id="mobile-menu-btn" aria-label="打开管理导航菜单" class="lg:hidden w-[40px] h-[40px] rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="#overview" class="flex items-center gap-gutter-sm text-light-on-surface pl-gutter-xs">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#0B57D0"></rect>
+            <path d="M8.5 8.5L19.5 19.5M19.5 8.5L8.5 19.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="19.5" cy="8.5" r="2" fill="#C2E7FF"></circle>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Xboard</span>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span></span>
+        </a>
+      </div>
+      <div class="w-[36px] h-[36px] rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+        <span data-design-text-token="label-md" class="font-label text-label-md">AD</span>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-scrim/40"></div>
+      <aside class="relative w-[260px] max-w-[80vw] min-h-[1024px] bg-light-surface p-gutter-md flex flex-col gap-gutter-sm z-10 overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg">管理菜单</span>
+          <button type="button" id="mobile-drawer-close" aria-label="关闭菜单" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="mobile-nav-slot" class="flex flex-col gap-gutter-xs"></div>
+      </aside>
+    </div>
+
+    <div class="flex-1 flex px-gutter-md pb-gutter-lg gap-gutter-md">
+      <!-- Desktop 240px Sidebar (Nodes Group Expanded) -->
+      <aside class="hidden lg:flex w-[240px] shrink-0 pt-gutter-xs px-gutter-xs flex-col justify-between">
+        <nav id="admin-nav" aria-label="后台主导航" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">运营概览</span>
+          </a>
+
+          <details class="group">
+            <summary class="list-none cursor-pointer flex items-center justify-between px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings_applications</span><span data-design-text-token="label-lg" class="font-label text-label-lg">系统管理</span></span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-8 pr-2 py-1 flex flex-col gap-0.5">
+              <a href="#sys-config" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">系统配置</a>
+              <a href="#sys-plugins" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">插件管理</a>
+              <a href="#sys-theme" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">主题配置</a>
+              <a href="#sys-notice" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">公告管理</a>
+              <a href="#sys-payment" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">支付配置</a>
+              <a href="#sys-kb" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">知识库</a>
+            </div>
+          </details>
+
+          <details class="group" open>
+            <summary class="list-none cursor-pointer flex items-center justify-between px-gutter-md py-2.5 rounded-full text-light-on-surface hover:bg-light-surface-container">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dns</span><span data-design-text-token="label-lg" class="font-label text-label-lg">节点管理</span></span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-6 pr-2 py-1 flex flex-col gap-0.5">
+              <a href="#node-servers" class="px-gutter-md py-2 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">服务器</a>
+              <a href="#node-list" aria-current="page" class="px-gutter-md py-2 rounded-full bg-nav-active-pill text-on-nav-active font-label text-label-md">节点</a>
+              <a href="#node-groups" class="px-gutter-md py-2 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">权限组</a>
+              <a href="#node-routes" class="px-gutter-md py-2 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">路由</a>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="list-none cursor-pointer flex items-center justify-between px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">subscriptions</span><span data-design-text-token="label-lg" class="font-label text-label-lg">订阅管理</span></span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-8 pr-2 py-1 flex flex-col gap-0.5">
+              <a href="#sub-plans" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">套餐</a>
+              <a href="#sub-orders" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">订单</a>
+              <a href="#sub-coupons" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">优惠券</a>
+              <a href="#sub-gifts" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">礼品卡</a>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="list-none cursor-pointer flex items-center justify-between px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span><span data-design-text-token="label-lg" class="font-label text-label-lg">用户管理</span></span>
+              <span class="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pl-8 pr-2 py-1 flex flex-col gap-0.5">
+              <a href="#user-list" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">用户</a>
+              <a href="#user-tickets" class="px-gutter-sm py-1.5 rounded-full text-body-md text-light-on-surface-variant hover:bg-light-surface-container">工单</a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">节点管理</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">管理接入节点协议、流量倍率、在线负载及路由权限组</p>
+          </div>
+          <button type="button" id="add-node-btn" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">新增节点</span>
+          </button>
+        </div>
+
+        <!-- Protocol & Status Filters -->
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mr-1">协议：</span>
+            <button type="button" data-proto class="proto-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm">全部</button>
+            <button type="button" data-proto="VLESS" class="proto-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface-variant">VLESS</button>
+            <button type="button" data-proto="Trojan" class="proto-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface-variant">Trojan</button>
+            <button type="button" data-proto="Hysteria2" class="proto-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface-variant">Hysteria2</button>
+          </div>
+          <select id="node-status-filter" aria-label="节点状态筛选" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <option value>全部状态</option>
+            <option value="在线">在线</option>
+            <option value="维护中">维护中</option>
+          </select>
+        </div>
+
+        <!-- Node Data Table (Local Horizontal Scroll) -->
+        <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[860px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-2.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">名称</span></th>
+                  <th class="px-gutter-md py-2.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">协议</span></th>
+                  <th class="px-gutter-md py-2.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">地址</span></th>
+                  <th class="px-gutter-md py-2.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">流量倍率</span></th>
+                  <th class="px-gutter-md py-2.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">在线人数</span></th>
+                  <th class="px-gutter-md py-2.5"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">状态</span></th>
+                  <th class="px-gutter-md py-2.5 text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">操作</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant text-mono-md">
+                <tr class="node-row hover:bg-light-surface-container-low" data-proto="VLESS" data-status="在线">
+                  <td class="px-gutter-md py-2.5 font-body font-semibold">HK-BGP-01 香港标准线</td>
+                  <td class="px-gutter-md py-2.5 font-mono">VLESS</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-light-on-surface-variant">hk01.edge.xboard.io:443</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">1.0x</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">142</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">在线</span></td>
+                  <td class="px-gutter-md py-2.5 text-right"><button type="button" class="cfg-node-btn whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm" data-name="HK-BGP-01 香港标准线" data-proto="VLESS" data-host="hk01.edge.xboard.io:443" data-rate="1.0">配置</button></td>
+                </tr>
+                <tr class="node-row hover:bg-light-surface-container-low" data-proto="Trojan" data-status="在线">
+                  <td class="px-gutter-md py-2.5 font-body font-semibold">SG-CN2-01 新加坡优化线</td>
+                  <td class="px-gutter-md py-2.5 font-mono">Trojan</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-light-on-surface-variant">sg01.edge.xboard.io:8443</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">1.0x</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">98</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">在线</span></td>
+                  <td class="px-gutter-md py-2.5 text-right"><button type="button" class="cfg-node-btn whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm" data-name="SG-CN2-01 新加坡优化线" data-proto="Trojan" data-host="sg01.edge.xboard.io:8443" data-rate="1.0">配置</button></td>
+                </tr>
+                <tr class="node-row hover:bg-light-surface-container-low" data-proto="Hysteria2" data-status="在线">
+                  <td class="px-gutter-md py-2.5 font-body font-semibold">JP-TYO-02 东京高速线</td>
+                  <td class="px-gutter-md py-2.5 font-mono">Hysteria2</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-light-on-surface-variant">jp02.edge.xboard.io:2096</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">1.5x</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">215</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">在线</span></td>
+                  <td class="px-gutter-md py-2.5 text-right"><button type="button" class="cfg-node-btn whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm" data-name="JP-TYO-02 东京高速线" data-proto="Hysteria2" data-host="jp02.edge.xboard.io:2096" data-rate="1.5">配置</button></td>
+                </tr>
+                <tr class="node-row hover:bg-light-surface-container-low" data-proto="VLESS" data-status="维护中">
+                  <td class="px-gutter-md py-2.5 font-body font-semibold">JP-OSA-01 大阪备用线</td>
+                  <td class="px-gutter-md py-2.5 font-mono">VLESS</td>
+                  <td class="px-gutter-md py-2.5 font-mono text-light-on-surface-variant">jp01.edge.xboard.io:443</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">1.0x</td>
+                  <td class="px-gutter-md py-2.5 font-mono tabular-nums">0</td>
+                  <td class="px-gutter-md py-2.5"><span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container text-label-sm">维护中</span></td>
+                  <td class="px-gutter-md py-2.5 text-right"><button type="button" class="cfg-node-btn whitespace-nowrap shrink-0 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm" data-name="JP-OSA-01 大阪备用线" data-proto="VLESS" data-host="jp01.edge.xboard.io:443" data-rate="1.0">配置</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Node Config / Add Side Drawer -->
+  <div id="node-drawer" hidden class="fixed inset-0 z-50 flex justify-end">
+    <div id="node-drawer-backdrop" class="fixed inset-0 bg-light-scrim/30"></div>
+    <aside class="relative w-full max-w-[420px] min-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant p-gutter-lg flex flex-col justify-between z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+          <h2 id="node-drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">配置节点参数</h2>
+          <button type="button" id="node-drawer-close" aria-label="关闭抽屉" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md">节点名称</span>
+            <input id="cfg-name" type="text" value="HK-BGP-01 香港标准线" class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">传输协议</span>
+              <select id="cfg-proto" class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+                <option>VLESS</option>
+                <option>Trojan</option>
+                <option>Hysteria2</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">流量倍率</span>
+              <input id="cfg-rate" type="text" value="1.0" class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md">节点连接地址与端口</span>
+            <input id="cfg-host" type="text" value="hk01.edge.xboard.io:443" class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md">绑定权限组</span>
+            <select class="px-gutter-md py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+              <option>全套餐通用组</option>
+              <option>Pro / Team 专线组</option>
+            </select>
+          </label>
+        </form>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <button type="button" id="node-drawer-cancel" class="flex-1 py-2.5 rounded-full border border-light-outline-variant text-label-lg">取消</button>
+        <button type="button" id="node-drawer-save" class="flex-1 py-2.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">保存节点</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mDrawer = document.getElementById('mobile-drawer');
+      const mClose = document.getElementById('mobile-drawer-close');
+      const mBackdrop = document.getElementById('mobile-drawer-backdrop');
+      const mSlot = document.getElementById('mobile-nav-slot');
+      const dNav = document.getElementById('admin-nav');
+      if (mSlot && dNav) mSlot.innerHTML = dNav.innerHTML;
+      if (mBtn) mBtn.addEventListener('click', function () { mDrawer.removeAttribute('hidden'); });
+      if (mClose) mClose.addEventListener('click', function () { mDrawer.setAttribute('hidden', ''); });
+      if (mBackdrop) mBackdrop.addEventListener('click', function () { mDrawer.setAttribute('hidden', ''); });
+
+      const drawer = document.getElementById('node-drawer');
+      const dTitle = document.getElementById('node-drawer-title');
+      document.getElementById('add-node-btn').addEventListener('click', function () {
+        dTitle.textContent = '新增接入节点';
+        document.getElementById('cfg-name').value = '';
+        document.getElementById('cfg-host').value = '';
+        document.getElementById('cfg-rate').value = '1.0';
+        drawer.removeAttribute('hidden');
+      });
+      document.querySelectorAll('.cfg-node-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dTitle.textContent = '配置节点参数';
+          document.getElementById('cfg-name').value = btn.getAttribute('data-name');
+          document.getElementById('cfg-proto').value = btn.getAttribute('data-proto');
+          document.getElementById('cfg-host').value = btn.getAttribute('data-host');
+          document.getElementById('cfg-rate').value = btn.getAttribute('data-rate');
+          drawer.removeAttribute('hidden');
+        });
+      });
+      ['node-drawer-close', 'node-drawer-cancel', 'node-drawer-save', 'node-drawer-backdrop'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+      });
+
+      let activeProto = '';
+      const statusSel = document.getElementById('node-status-filter');
+      function filterNodes() {
+        const st = statusSel.value;
+        document.querySelectorAll('.node-row').forEach(function (row) {
+          const ok = (!activeProto || row.getAttribute('data-proto') === activeProto) && (!st || row.getAttribute('data-status') === st);
+          row.style.display = ok ? '' : 'none';
+        });
+      }
+      document.querySelectorAll('.proto-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeProto = btn.getAttribute('data-proto');
+          document.querySelectorAll('.proto-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          filterNodes();
+        });
+      });
+      if (statusSel) statusSel.addEventListener('change', filterNodes);
+    })();
+  </script>
+
+
+</body></html>

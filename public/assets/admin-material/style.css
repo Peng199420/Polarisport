@@ -1,0 +1,530 @@
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./fonts/jakarta-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/jakarta-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./fonts/jakarta-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('./fonts/jakarta-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/mono-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./fonts/mono-500.woff2') format('woff2');
+}
+
+:root {
+    --background: 216 43% 96%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 217 90% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 203 100% 88%;
+    --secondary-foreground: 205 100% 10%;
+    --muted: 216 43% 96%;
+    --muted-foreground: 140 2% 28%;
+    --accent: 218 50% 94%;
+    --accent-foreground: 217 90% 31%;
+    --destructive: 4 65% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 3% 89%;
+    --input: 120 3% 80%;
+    --ring: 217 90% 43%;
+    --radius: 0.75rem;
+    --admin-canvas: #f0f4f9;
+    --admin-surface: #fff;
+    --admin-subtle: #f8fafd;
+    --admin-nav-active: #c2e7ff;
+    --admin-nav-text: #001d35;
+}
+
+.dark {
+    --background: 220 14% 10%;
+    --foreground: 120 3% 90%;
+    --card: 220 10% 14%;
+    --card-foreground: 120 3% 90%;
+    --popover: 220 10% 17%;
+    --popover-foreground: 120 3% 90%;
+    --primary: 216 100% 80%;
+    --primary-foreground: 216 100% 18%;
+    --secondary: 216 40% 25%;
+    --secondary-foreground: 216 100% 90%;
+    --muted: 220 10% 18%;
+    --muted-foreground: 220 8% 73%;
+    --accent: 220 10% 22%;
+    --accent-foreground: 216 100% 87%;
+    --destructive: 4 80% 75%;
+    --destructive-foreground: 4 65% 15%;
+    --border: 220 8% 25%;
+    --input: 220 8% 37%;
+    --ring: 216 100% 80%;
+    --admin-canvas: #16181d;
+    --admin-surface: #202227;
+    --admin-subtle: #272a30;
+    --admin-nav-active: #004a77;
+    --admin-nav-text: #c2e7ff;
+}
+
+.admin-material {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'PingFang SC',
+        'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background: var(--admin-canvas);
+}
+
+.admin-material *,
+.admin-material *::before,
+.admin-material *::after {
+    letter-spacing: 0;
+}
+
+.admin-material #root {
+    height: 100svh;
+}
+
+.admin-material :is(input, textarea, select, button) {
+    font-family: inherit;
+}
+
+.admin-material :is(h1, h2) {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+}
+
+.admin-material h3 {
+    font-weight: 600;
+}
+
+.admin-material .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.admin-material :is(label, h2, button).font-mono {
+    font-family: inherit;
+}
+
+.admin-material :is(button, a, input, textarea):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+}
+
+.admin-material aside,
+.admin-material aside > div,
+.admin-material aside nav {
+    background: var(--admin-canvas);
+}
+
+.admin-material aside {
+    border: 0;
+}
+
+.admin-material aside > div > div:first-child {
+    background: var(--admin-canvas);
+    box-shadow: none;
+    gap: 12px;
+}
+
+.admin-material aside > div > div:first-child > div > svg {
+    background: url('./logo.svg') center / contain no-repeat;
+}
+
+.admin-material aside > div > div:first-child > div > svg > * {
+    visibility: hidden;
+}
+
+.admin-material aside > div > div:first-child .font-medium {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.admin-material aside [data-collapsed] {
+    background: transparent;
+    scrollbar-width: thin;
+}
+
+.admin-material aside nav {
+    gap: 4px;
+    padding: 8px 12px;
+}
+
+.admin-material aside nav :is(a, button) {
+    min-height: 40px;
+    border: 0;
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.admin-material aside nav > div > button {
+    color: hsl(var(--muted-foreground));
+    font-weight: 600;
+}
+
+.admin-material aside nav li {
+    margin: 2px 0 2px 14px;
+}
+
+.admin-material aside nav li a {
+    padding-left: 16px;
+    font-size: 13px;
+}
+
+.admin-material aside nav a[aria-current='page'] {
+    background: var(--admin-nav-active);
+    color: var(--admin-nav-text);
+}
+
+.admin-material aside nav :is(a, button):hover {
+    background: hsl(var(--accent));
+}
+
+.admin-material aside nav a[aria-current='page']:hover {
+    background: var(--admin-nav-active);
+}
+
+.admin-material main > div > div:first-child {
+    height: 64px;
+    background: var(--admin-canvas);
+    padding-inline: 24px;
+}
+
+.admin-material main > div > div:nth-child(2) {
+    min-height: 0;
+    background: var(--admin-surface);
+    border-radius: 24px;
+    margin: 0 16px 24px 0;
+    padding: 24px;
+}
+
+.admin-material main .bg-card {
+    background: var(--admin-surface);
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+.admin-material :is(button, a).bg-primary {
+    border-radius: 24px;
+    padding-inline: 20px;
+    min-height: 40px;
+    box-shadow: none;
+}
+
+.admin-material :is(input:not([type='checkbox']), textarea, [role='combobox']) {
+    border-radius: 12px;
+    background-color: var(--admin-surface);
+    box-shadow: none;
+}
+
+.admin-material [role='tablist'] {
+    border-radius: 24px;
+    background: hsl(var(--muted));
+}
+
+.admin-material [role='tab'] {
+    border-radius: 24px;
+}
+
+.admin-material [role='tab'][data-state='active'] {
+    background: var(--admin-nav-active);
+    color: var(--admin-nav-text);
+    box-shadow: none;
+}
+
+.admin-material table {
+    font-size: 13px;
+}
+
+.admin-material thead {
+    background: var(--admin-subtle);
+}
+
+.admin-material th {
+    height: 48px;
+    color: hsl(var(--muted-foreground));
+    font-weight: 600;
+}
+
+.admin-material td {
+    height: 56px;
+}
+
+.admin-material th button {
+    font-size: 13px;
+}
+
+.admin-material tbody tr:hover {
+    background: var(--admin-subtle);
+}
+
+.admin-material [role='dialog'] {
+    max-width: min(640px, calc(100vw - 32px));
+    max-height: calc(100svh - 32px);
+    border-radius: 24px;
+    background: var(--admin-surface);
+}
+
+.admin-material [role='dialog'] :is(h2, h3) {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.admin-material [role='dialog'] :is(input, label, p) {
+    font-family: inherit;
+}
+
+.admin-material [role='dialog'] input {
+    min-height: 40px;
+    font-size: 14px;
+}
+
+.admin-material [role='dialog'] label {
+    font-size: 13px;
+}
+
+.admin-material [role='dialog'][class~='inset-y-0'] {
+    width: min(560px, 90vw);
+    max-width: none;
+    max-height: 100svh;
+    border-radius: 24px 0 0 24px;
+}
+
+.admin-material [role='dialog'] > div:first-child {
+    background: var(--admin-subtle);
+}
+
+.admin-material [data-radix-popper-content-wrapper] :is([role='menu'], [role='listbox']) {
+    border-radius: 16px;
+    background: var(--admin-surface);
+}
+
+/* Dashboard sizes follow the compact administrative layout. */
+.admin-material[data-admin-page='/'] main .grid[class~='lg:grid-cols-4'] > .bg-card {
+    background: var(--admin-subtle);
+    border-color: hsl(var(--border));
+}
+
+.admin-material[data-admin-page='/'] main .grid[class~='lg:grid-cols-4'] > .bg-card > div {
+    padding: 12px 16px 8px;
+}
+
+.admin-material[data-admin-page='/'] main .grid[class~='lg:grid-cols-4'] > .bg-card > div + div {
+    padding: 0 16px 12px;
+}
+
+.admin-material[data-admin-page='/'] main .grid[class~='lg:grid-cols-4'] .text-2xl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.admin-material[data-admin-page='/'] main [class~='h-[400px]'] {
+    height: 180px;
+}
+
+.admin-material[data-admin-page='/'] main .grid[class~='md:grid-cols-2'] .bg-card {
+    min-width: 0;
+}
+
+.admin-material[data-admin-page='/'] main .bg-card {
+    background: var(--admin-subtle);
+}
+
+@media (min-width: 1200px) {
+    .admin-material[data-admin-page='/'] main .grid.gap-6 {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > :nth-child(3) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > :last-child,
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > :last-child > .grid {
+        display: contents;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > :last-child > .grid > :first-child {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > :last-child > .grid > :last-child {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .admin-material aside[class~='md:w-64'] {
+        width: 272px;
+    }
+
+    .admin-material main[class~='md:ml-64'] {
+        margin-left: 272px;
+    }
+
+    .admin-material aside nav {
+        padding-inline: 20px;
+    }
+
+    .admin-material aside > div > div:first-child {
+        padding-inline: 24px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .admin-material aside[class~='md:w-64'] {
+        width: 216px;
+    }
+
+    .admin-material main[class~='md:ml-64'] {
+        margin-left: 216px;
+    }
+
+    .admin-material aside nav {
+        padding-inline: 12px;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 1199px) {
+    .admin-material main .flex.flex-col-reverse.px-2.py-4 {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .admin-material main .flex.flex-col-reverse.px-2.py-4 > .flex-1 {
+        flex-basis: 100%;
+        white-space: nowrap;
+    }
+
+    .admin-material main .flex.flex-col-reverse.px-2.py-4 > div:last-child {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .admin-material main .flex.flex-col-reverse.px-2.py-4 > div:last-child > div {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-material :is(h1, h2) {
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    .admin-material main > div > div:first-child {
+        padding-inline: 16px;
+        gap: 8px;
+    }
+
+    .admin-material main > div > div:nth-child(2) {
+        margin: 0 12px 12px;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .admin-material aside nav {
+        padding: 8px 16px;
+    }
+
+    .admin-material aside [data-collapsed] {
+        max-height: calc(100svh - 96px);
+        overflow-y: auto;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid[class~='lg:grid-cols-4'] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-material[data-admin-page='/'] main .grid[class~='lg:grid-cols-4'] h3 {
+        font-size: 13px;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > .bg-card > div:first-child > div {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > .bg-card > div:first-child > div > div:first-child {
+        flex: 0 0 100%;
+    }
+
+    .admin-material[data-admin-page='/'] main .grid.gap-6 > .bg-card > div:first-child > div > div:last-child {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .admin-material [role='dialog'] > .flex[class~='min-h-[500px]'] {
+        min-height: 0;
+        height: min(75svh, 640px);
+    }
+
+    .admin-material [role='dialog'][class~='inset-y-0'] {
+        width: calc(100vw - 16px);
+        padding: 20px;
+        border-radius: 16px 0 0 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-material *,
+    .admin-material *::before,
+    .admin-material *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
