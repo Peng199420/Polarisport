@@ -16,8 +16,11 @@ mode="${1:---latest}"
 for program in docker curl jq flock sha256sum tar gzip; do
     command -v "$program" >/dev/null
 done
-mkdir -p "$root/private/updates" "$root/data/updates" "$root/releases"
+mkdir -p "$root/private/updates" "$root/releases"
 chmod 700 "$root/private" "$root/private/updates"
+exec 9>"$root/private/updates/update.lock"
+flock -n 9 || exit 0
+mkdir -p "$root/data/updates"
 chown 1000:1000 "$root/data/updates"
 chmod 770 "$root/data/updates"
 
@@ -31,8 +34,6 @@ write_json() {
     mv -fT "$temporary" "$destination"
 }
 write_json "$root/data/updates/worker.json" --arg checked_at "$(date -u +%FT%TZ)" '{checked_at:$checked_at}'
-exec 9>"$root/private/updates/update.lock"
-flock -n 9 || exit 0
 
 request_id=""
 requested_revision=""

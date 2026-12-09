@@ -86,4 +86,12 @@ for failure in none migration startup health; do
         [[ "$(cat "$POLARISPORT_ROOT/deploy.env")" == POLARISPORT_IMAGE=old-image ]]
     fi
 done
-echo "Deployment shell passed: successful installation and migration/startup/HTTPS rollback."
+export POLARISPORT_ROOT="$temporary/none"
+printf 'existing worker\n' > "$POLARISPORT_ROOT/data/updates/worker.json"
+exec 9>"$POLARISPORT_ROOT/private/updates/update.lock"
+flock 9
+bash "$source_root/deploy/update.sh" --requested
+[[ "$(cat "$POLARISPORT_ROOT/data/updates/worker.json")" == "existing worker" ]]
+flock -u 9
+exec 9>&-
+echo "Deployment shell passed: installation, migration/startup/HTTPS rollback, and concurrent worker exclusion."
