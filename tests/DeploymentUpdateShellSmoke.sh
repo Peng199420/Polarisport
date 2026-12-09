@@ -37,7 +37,11 @@ case "$url" in
   */tarball/*) file=source.tar.gz ;;
   */api/v1/guest/comm/config)
     [[ "${TEST_FAILURE:-}" != health ]] || exit 22
-    printf "{\"data\":{\"app_name\":\"Polarisport\"}}\n"
+    if [[ "${TEST_FAILURE:-}" == health_payload ]]; then
+      printf "{\"data\":{\"app_name\":\"Polarisport\"}}\n"
+    else
+      printf "{\"status\":\"success\",\"data\":{\"is_email_verify\":1,\"app_description\":\"Polarisport\"}}\n"
+    fi
     exit 0 ;;
   *) exit 2 ;;
 esac
@@ -64,7 +68,7 @@ esac
 chmod +x "$temporary/bin/"*
 export PATH="$temporary/bin:$PATH"
 
-for failure in none migration startup health; do
+for failure in none migration startup health health_payload; do
     export TEST_FAILURE="$failure"
     export POLARISPORT_ROOT="$temporary/$failure"
     mkdir -p "$POLARISPORT_ROOT/data/database" "$POLARISPORT_ROOT/source"
