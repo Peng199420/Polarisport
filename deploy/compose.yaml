@@ -1,0 +1,77 @@
+name: xboard
+
+x-app-volumes: &app-volumes
+  - ./.env:/www/.env
+  - ./data/database:/www/.docker/.data
+  - ./data/redis:/data
+  - ./data/logs:/www/storage/logs
+  - ./data/themes:/www/storage/theme
+  - ./data/plugins:/www/plugins
+  - ./data/uploads:/www/storage/app/public
+  - ./data/updates:/www/storage/app/updates
+
+services:
+  xboard:
+    image: ${POLARISPORT_IMAGE:-xboard-custom:20261207}
+    build:
+      context: ./source
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${XBOARD_BASE_IMAGE:-ghcr.io/cedar2025/xboard@sha256:493c71b7c991c40eb3e114ccc6cbeda89d42b31e5a6341dd3eb9d7929dd7c13f}
+        POLARISPORT_REVISION: ${POLARISPORT_REVISION:-}
+        POLARISPORT_BUILD_DATE: ${POLARISPORT_BUILD_DATE:-}
+    restart: unless-stopped
+    volumes: *app-volumes
+    environment:
+      RESOURCE_PROFILE: balanced
+      OCTANE_WORKERS: "2"
+      OCTANE_TASK_WORKERS: "1"
+      HORIZON_DATA_PIPELINE_MAX: "2"
+      HORIZON_BUSINESS_MAX: "1"
+      HORIZON_NOTIFICATION_MAX: "1"
+      ENABLE_HORIZON: "true"
+      ENABLE_WS_SERVER: "true"
+      ENABLE_REDIS: "true"
+      ENABLE_CADDY: "true"
+      ENABLE_WEB: "true"
+      docker: "true"
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - '$$response = @file_get_contents("http://127.0.0.1:7001/"); exit($$response === false ? 1 : 0);'
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 30s
+
+  gateway:
+    image: ${POLARISPORT_IMAGE:-xboard-custom:20261207}
+    restart: unless-stopped
+    entrypoint: ["caddy", "run", "--config", "/etc/caddy/public.Caddyfile", "--adapter", "caddyfile"]
+    ports:
+      - "80:80"
+      - "8469:8469"
+    environment:
+      XDG_DATA_HOME: /data
+      XDG_CONFIG_HOME: /config
+    volumes:
+      - ./source/deploy/Caddyfile:/etc/caddy/public.Caddyfile:ro
+      - ./data/tls:/data
+    depends_on:
+      xboard:
+        condition: service_healthy
+
+  scheduler:
+    image: ${POLARISPORT_IMAGE:-xboard-custom:20261207}
+    restart: unless-stopped
+    user: www
+    working_dir: /www
+    entrypoint: ["php", "/www/artisan", "schedule:work"]
+    volumes: *app-volumes
+    depends_on:
+      xboard:
+        condition: service_healthy
+    stop_grace_period: 30s
