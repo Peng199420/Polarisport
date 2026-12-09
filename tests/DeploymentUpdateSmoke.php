@@ -65,6 +65,12 @@ try {
     $invalidRejected = true;
 }
 verify($invalidRejected, 'Invalid release must be rejected');
+$routes = collect($app['router']->getRoutes()->getRoutes());
+foreach (['check', 'execute'] as $action) {
+    $route = $routes->first(fn ($route) => str_ends_with($route->uri(), '/update/' . $action));
+    verify($route !== null, 'Administration update route must be registered');
+    verify(in_array('admin', $route->gatherMiddleware(), true), 'Update routes must require administration authentication');
+}
 Illuminate\Support\Facades\File::deleteDirectory($temporary);
 Cache::flush();
 echo "Deployment updates passed: release checking, exact revision, queue locking, worker heartbeat and invalid tags.\n";

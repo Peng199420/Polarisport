@@ -79,6 +79,9 @@
   @endif
   <link rel="stylesheet" href="/assets/admin-material/style.css?v={{ filemtime(public_path('assets/admin-material/style.css')) }}" />
   <script defer src="/assets/admin-material/theme.js?v={{ filemtime(public_path('assets/admin-material/theme.js')) }}"></script>
+  @if(config('polarisport.deployment') === 'docker')
+    <script defer src="/assets/admin-material/updates.js?v={{ filemtime(public_path('assets/admin-material/updates.js')) }}"></script>
+  @endif
 </head>
 
 <body class="admin-material">
