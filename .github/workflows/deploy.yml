@@ -1,24 +1,83 @@
-name: Import Polarisport worker concurrency fix
+name: Publish Polarisport
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: polarisport-publish
+  cancel-in-progress: false
+
 jobs:
-  import:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Import verified worker concurrency fix
+        with:
+          fetch-depth: 0
+      - name: Identify source revision
+        id: version
         run: |
-          curl --fail --location --retry 2 --max-time 180 https://xg20m.mypeng.top:8469/storage/Polarisport-worker-20261209-2ef390.tar.gz -o /tmp/polarisport-worker.tar.gz
-          echo "6352ddc2c16f37bb34ed1f7af2ed2a1cf8d69a77e3ee820fe42eb277551235a4  /tmp/polarisport-worker.tar.gz" | sha256sum --check
-          tar -xzf /tmp/polarisport-worker.tar.gz
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Prevent concurrent update workers from touching deployment data"
-          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+          if git ls-files | grep -Eq '(^|/)(\.env|database\.sqlite.*|node_modules|data|private)(/|$)'; then
+            echo "Runtime files are present in the source repository."
+            exit 1
+          fi
+      - name: Build website image
+        env:
+          REVISION: ${{ steps.version.outputs.revision }}
+          BUILD_DATE: ${{ steps.version.outputs.date }}
+        run: |
+          docker build --file Dockerfile --tag "polarisport:$REVISION" \
+            --build-arg "POLARISPORT_REVISION=$REVISION" \
+            --build-arg "POLARISPORT_BUILD_DATE=$BUILD_DATE" .
+      - name: Validate PHP source
+        env:
+          REVISION: ${{ steps.version.outputs.revision }}
+        run: |
+          docker run --rm --entrypoint sh "polarisport:$REVISION" -c \
+            'find app config routes database -name "*.php" -print0 | xargs -0 -n1 php -l > /dev/null'
+      - name: Test deployment updates
+        env:
+          REVISION: ${{ steps.version.outputs.revision }}
+        run: |
+          docker run --rm --entrypoint php -e CACHE_DRIVER=array -e QUEUE_CONNECTION=sync \
+            -v "$PWD/tests/DeploymentUpdateSmoke.php:/tmp/deployment-update-test.php:ro" \
+            "polarisport:$REVISION" /tmp/deployment-update-test.php
+          bash -n deploy/update.sh deploy/install-updater.sh
+          sudo bash tests/DeploymentUpdateShellSmoke.sh
+      - name: Package verified image
+        env:
+          REVISION: ${{ steps.version.outputs.revision }}
+        run: |
+          mkdir -p release
+          docker save "polarisport:$REVISION" | gzip -1 > release/polarisport-linux-amd64.tar.gz
+          cd release
+          sha256sum polarisport-linux-amd64.tar.gz > SHA256SUMS
+      - name: Publish deployable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REVISION: ${{ steps.version.outputs.revision }}
+        run: |
+          tag="deploy-$REVISION"
+          existing="$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || true)"
+          if test "$existing" = false; then
+            echo "This source revision already has a release."
+            exit 0
+          fi
+          git log -1 --format=%B > /tmp/release-notes.txt
+          if test "$existing" = true; then
+            gh release upload "$tag" release/polarisport-linux-amd64.tar.gz release/SHA256SUMS --clobber
+          else
+            gh release create "$tag" release/polarisport-linux-amd64.tar.gz release/SHA256SUMS \
+              --target "$REVISION" --title "Polarisport ${REVISION:0:7}" \
+              --notes-file /tmp/release-notes.txt --draft
+          fi
+          gh release edit "$tag" --draft=false --latest
