@@ -152,7 +152,7 @@ compose run --rm --no-deps --entrypoint php -e CACHE_DRIVER=array -e QUEUE_CONNE
 compose up -d --force-recreate --wait --wait-timeout 180
 curl --fail --silent --show-error --retry 3 --retry-delay 3 --connect-timeout 15 --max-time 30 \
     "${POLARISPORT_HEALTH_URL:-https://xg20m.mypeng.top:8469}/api/v1/guest/comm/config" \
-    | jq -e '.data.app_name | type == "string"' >/dev/null
+    | jq -e '.status == "success" and (.data | type == "object") and (.data.is_email_verify | type == "number")' >/dev/null
 bash "$root/source/deploy/install-updater.sh" "$root"
 write_json "$root/data/updates/status.json" --arg state success --arg revision "$revision" \
     --arg id "$request_id" --arg finished_at "$(date -u +%FT%TZ)" \
