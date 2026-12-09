@@ -25,6 +25,7 @@ jobs:
         run: |
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+          git ls-files --error-unmatch deploy/compose.yaml deploy/Caddyfile deploy/update.sh deploy/install-updater.sh > /dev/null
           if git ls-files | grep -Eq '(^|/)(\.env|database\.sqlite.*|node_modules|data|private)(/|$)'; then
             echo "Runtime files are present in the source repository."
             exit 1
