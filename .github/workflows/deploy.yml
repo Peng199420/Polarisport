@@ -1,4 +1,4 @@
-name: Import Polarisport update controls
+name: Import Polarisport worker concurrency fix
 
 on:
   push:
@@ -12,13 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import verified update controls
+      - name: Import verified worker concurrency fix
         run: |
-          curl --fail --location --retry 2 --max-time 180 https://xg20m.mypeng.top:8469/storage/Polarisport-update-panel-20261209-f031a9.tar.gz -o /tmp/polarisport-update-panel.tar.gz
-          echo "17b194006cf7854237ffea16eba69ab6ebd0010410b83f3d58e6c8a4d10fe244  /tmp/polarisport-update-panel.tar.gz" | sha256sum --check
-          tar -xzf /tmp/polarisport-update-panel.tar.gz
+          curl --fail --location --retry 2 --max-time 180 https://xg20m.mypeng.top:8469/storage/Polarisport-worker-20261209-2ef390.tar.gz -o /tmp/polarisport-worker.tar.gz
+          echo "6352ddc2c16f37bb34ed1f7af2ed2a1cf8d69a77e3ee820fe42eb277551235a4  /tmp/polarisport-worker.tar.gz" | sha256sum --check
+          tar -xzf /tmp/polarisport-worker.tar.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "Enable authenticated website update controls"
+          git commit -m "Prevent concurrent update workers from touching deployment data"
           git push origin HEAD:main
